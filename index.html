@@ -1288,6 +1288,12 @@ const curriculum = [
       { id:'4-3', title_ar:'أساليب تقييم المواقع الإلكترونية', title_en:'Website Evaluation Methods' },
       { id:'4-4', title_ar:'عملية التحسين التكراري للمواقع', title_en:'Iterative Website Improvement Process' },
   ]},
+  { id:'u5', title_ar:'مراجعة الجزء الأول كاملًا', title_en:'Part 1 Full Review', noHomework:true, lessons:[
+      { id:'5-1', title_ar:'مراجعة الوحدة الأولى', title_en:'Unit 1 Review' },
+      { id:'5-2', title_ar:'مراجعة الوحدة الثانية', title_en:'Unit 2 Review' },
+      { id:'5-3', title_ar:'مراجعة الوحدة الثالثة', title_en:'Unit 3 Review' },
+      { id:'5-4', title_ar:'مراجعة الوحدة الرابعة', title_en:'Unit 4 Review' },
+  ]},
 ];
 
 /* ---------- per-unit access codes ----------
@@ -1672,7 +1678,7 @@ function populateSolutionsLessonSelect(){
   placeholder.textContent = dict.solLessonPlaceholder;
   sel.appendChild(placeholder);
 
-  curriculum.forEach(unit => {
+  curriculum.filter(u => !u.noHomework).forEach(unit => {
     const og = document.createElement('optgroup');
     og.label = currentLang === 'ar' ? unit.title_ar : unit.title_en;
     unit.lessons.forEach(lesson => {
@@ -1881,7 +1887,7 @@ function populateHwLessonSelect(){
   placeholder.textContent = dict.hwLessonPlaceholder;
   sel.appendChild(placeholder);
 
-  curriculum.forEach(unit => {
+  curriculum.filter(u => !u.noHomework).forEach(unit => {
     const og = document.createElement('optgroup');
     og.label = currentLang === 'ar' ? unit.title_ar : unit.title_en;
     unit.lessons.forEach(lesson => {
@@ -2232,7 +2238,7 @@ function openRegisterModal(e){
 function closeRegisterModal(){ gateOverlay.classList.remove('open'); }
 
 /* ---------- small helpers ---------- */
-const DASH_LESSONS = () => curriculum.flatMap(u => u.lessons.map(l => ({ id: l.id, title: l.title_ar, unitId: u.id, unitTitle: u.title_ar })));
+const DASH_LESSONS = () => curriculum.filter(u => !u.noHomework).flatMap(u => u.lessons.map(l => ({ id: l.id, title: l.title_ar, unitId: u.id, unitTitle: u.title_ar })));
 const pctClass = p => p === null || p === undefined ? '' : (p >= 75 ? 'good' : (p >= 50 ? 'mid' : 'bad'));
 const pctColor = p => p === null || p === undefined ? '#3e3e74' : (p >= 75 ? '#3fbf6a' : (p >= 50 ? '#e0a83f' : '#e5555a'));
 const fmtPct = p => (p === null || p === undefined) ? '—' : Math.round(p) + '%';
@@ -2390,7 +2396,7 @@ function renderStudentDash(data, opts){
              title: lessonLabel(l.id) + (cl[l.id] && cl[l.id].avgPct !== null ? ' — متوسط الفصل ' + fmtPct(cl[l.id].avgPct) : '') };
   });
 
-  const unitBlocks = curriculum.map(u => `
+  const unitBlocks = curriculum.filter(u => !u.noHomework).map(u => `
     <div class="dash-card">
       <h3>${escapeHtml(u.title_ar)}</h3>
       ${u.lessons.map(l => {
